@@ -6,10 +6,13 @@ data/raw/*
 # Processed data: commit only the small tables the app needs (add !rules later)
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/app_data.csv
 
 # Models: commit only the final small pipeline you deploy (add !rules later)
 models/*
 !models/.gitkeep
+!models/final_model.joblib
+!models/test_results.csv
 
 # Python
 .venv/

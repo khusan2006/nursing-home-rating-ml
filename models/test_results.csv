@@ -1,0 +1,5 @@
+model,CV AUC,test AUC,TPR (recall),TNR,precision,F1,accuracy,best params
+Logistic Regression,0.777,0.77,0.528,0.822,0.656,0.585,0.707,{'model__C': 0.1}
+KNN,0.767,0.773,0.417,0.886,0.702,0.523,0.702,"{'model__n_neighbors': 151, 'model__weights': 'distance'}"
+Naive Bayes,0.738,0.734,0.813,0.491,0.507,0.624,0.617,{'model__var_smoothing': 0.1}
+Random Forest,0.785,0.784,0.522,0.843,0.682,0.591,0.717,"{'model__max_depth': 20, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 1}"
