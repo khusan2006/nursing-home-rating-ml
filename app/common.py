@@ -146,7 +146,7 @@ def feature_importance():
     df = load_data()
     _, X_test, _, y_test = split_data(df)
     result = permutation_importance(load_model(), X_test, y_test, scoring='roc_auc',
-                                    n_repeats=5, random_state=42, n_jobs=-1)
+                                    n_repeats=5, random_state=42)  # n_jobs=-1 copies the forest per worker: OOM on Streamlit Cloud
     return (pd.DataFrame({'feature': [short(c) for c in X_test.columns],
                           'AUC drop': result.importances_mean,
                           'std': result.importances_std})
