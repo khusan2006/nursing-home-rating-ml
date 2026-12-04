@@ -8,7 +8,7 @@ MLDA CW1 (Machine Learning and Data Analytics), student ID 00017694.
 
 **Leakage note.** CMS calculates the overall rating from the health-inspection, staffing and quality-measure ratings in the same file. Those columns, and the scores they are built from, are removed before modelling.
 
-**App:** TODO, add the Streamlit Community Cloud link once deployed.
+**App:** https://nursing-home-rating.streamlit.app (Streamlit Community Cloud; the first load after a quiet period takes about a minute while the app wakes up).
 
 ## Data
 
@@ -32,8 +32,16 @@ Requires Python 3.13.
 ```bash
 python3.13 -m venv venv
 source venv/bin/activate           # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
 ```
+
+`requirements.lock` pins every package, including indirect ones, with SHA-256 hashes, so pip refuses any file that differs from the one tested. It is generated from `requirements.txt`:
+
+```bash
+uv pip compile requirements.txt --universal --python-version 3.13 --generate-hashes -o requirements.lock
+```
+
+`requirements.txt` (plain pins, no hashes) is what Streamlit Community Cloud installs.
 
 ## Run
 
@@ -52,7 +60,6 @@ data/raw/         raw CMS downloads (git-ignored)
 data/processed/   small processed tables for the app
 models/           final saved pipeline and metrics
 notebooks/        main analysis notebook
-src/              data loading, cleaning and feature code
 ```
 
 ## Licence
